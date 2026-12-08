@@ -1,0 +1,157 @@
+{
+  "title": "CISA KEV & NVD CVE Security Intelligence Input",
+  "description": "Filter official CISA Known Exploited Vulnerabilities (KEV) and NIST NVD CVE 2.0 intelligence by vendor, product, CVSS severity, ransomware campaign usage, CWE, and CVE IDs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Primary Search Query",
+      "type": "string",
+      "description": "Optional free-text search term matched across CVE IDs, descriptions, vendor, product, and vulnerability names (for example: Exchange, OpenSSL, PAN-OS, RCE).",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "keywords": {
+      "title": "Additional Keywords",
+      "type": "array",
+      "description": "Optional list of OR-matched keywords alongside the primary search query.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "cveIds": {
+      "title": "Specific CVE IDs",
+      "type": "array",
+      "description": "Optional list of exact CVE identifiers to inspect and cross-check against CISA KEV and NVD CVE 2.0 (for example: CVE-2024-3094, CVE-2021-44228).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "sources": {
+      "title": "Intelligence Sources",
+      "type": "array",
+      "description": "Official public vulnerability feeds to query. Supported values: cisa_kev and nvd_cve.",
+      "editor": "stringList",
+      "default": [
+        "cisa_kev",
+        "nvd_cve"
+      ],
+      "prefill": [
+        "cisa_kev",
+        "nvd_cve"
+      ]
+    },
+    "vendors": {
+      "title": "Vendor Filter",
+      "type": "array",
+      "description": "Optional vendor or project names to match (case-insensitive substring match, for example: Microsoft, Cisco, Fortinet, Apache).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "products": {
+      "title": "Product Filter",
+      "type": "array",
+      "description": "Optional product names to match (case-insensitive substring match, for example: Exchange Server, PAN-OS, Chrome, Linux Kernel).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "severities": {
+      "title": "CVSS Severity Filter",
+      "type": "array",
+      "description": "Optional CVSS severity levels to keep: CRITICAL, HIGH, MEDIUM, LOW, NONE. Leave empty to include all severities.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "minCvssScore": {
+      "title": "Minimum CVSS Base Score",
+      "type": "number",
+      "description": "Minimum CVSS base score (0.0-10.0). Set to 0 to disable the CVSS floor.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 10
+    },
+    "ransomwareOnly": {
+      "title": "Only Known Ransomware Campaign Use",
+      "type": "boolean",
+      "description": "When enabled, returns only vulnerabilities flagged by CISA KEV with knownRansomwareCampaignUse == 'Known'.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "kevOnly": {
+      "title": "Only CISA KEV Listed",
+      "type": "boolean",
+      "description": "When enabled, excludes NVD-only CVEs that are not listed in the CISA Known Exploited Vulnerabilities catalog.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "cwes": {
+      "title": "CWE Filter",
+      "type": "array",
+      "description": "Optional CWE IDs to filter by (for example: CWE-78, CWE-79, CWE-502).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "lookbackDays": {
+      "title": "Lookback Window (Days)",
+      "type": "integer",
+      "description": "Filter by CISA KEV dateAdded or NVD published/lastModified within the last N days. Set to 0 to search all historical dates.",
+      "editor": "number",
+      "default": 0,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "maxNvdEnrichments": {
+      "title": "Max Individual NVD CVE Lookups",
+      "type": "integer",
+      "description": "Maximum number of top KEV matches or explicit CVE IDs to enrich individually via the NVD CVE 2.0 API (0-25).",
+      "editor": "number",
+      "default": 5,
+      "prefill": 5,
+      "minimum": 0,
+      "maximum": 25
+    },
+    "maxNvdPages": {
+      "title": "Max NVD Search Pages",
+      "type": "integer",
+      "description": "Upper limit on paginated NVD CVE 2.0 search API queries (1-5).",
+      "editor": "number",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "maxOutputItems": {
+      "title": "Max Output Vulnerabilities",
+      "type": "integer",
+      "description": "Maximum number of prioritized, deduplicated vulnerabilities to emit to the dataset (1-200).",
+      "editor": "number",
+      "default": 25,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "nvdApiKey": {
+      "title": "Optional NVD API Key",
+      "type": "string",
+      "description": "Optional NIST NVD API key for higher request rate limits. Not required for normal usage.",
+      "editor": "textfield",
+      "default": "",
+      "isSecret": true
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

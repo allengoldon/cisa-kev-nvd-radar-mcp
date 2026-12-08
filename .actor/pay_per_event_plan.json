@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "apify-actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when a CISA KEV & NVD CVE Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "kev-feed-synced",
+      "title": "CISA KEV Catalog Synced",
+      "description": "Charged once when the official CISA Known Exploited Vulnerabilities JSON catalog is fetched and parsed.",
+      "priceUsd": 0.01,
+      "priceMicroUsd": 10000
+    },
+    {
+      "eventName": "nvd-cve-queried",
+      "title": "NVD CVE 2.0 API Query",
+      "description": "Charged per official NIST NVD CVE 2.0 API query or targeted CVE enrichment call.",
+      "priceUsd": 0.008,
+      "priceMicroUsd": 8000
+    },
+    {
+      "eventName": "cve-priority-triaged",
+      "title": "Prioritized Vulnerability Emitted",
+      "description": "Charged per deduplicated, scored vulnerability record emitted with remediation SLA and advisory links.",
+      "priceUsd": 0.002,
+      "priceMicroUsd": 2000
+    }
+  ]
+}

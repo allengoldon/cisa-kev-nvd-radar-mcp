@@ -1,0 +1,88 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Prioritized CISA KEV & NVD Vulnerabilities",
+      "transformation": {
+        "fields": [
+          "priority_score",
+          "remediation_priority",
+          "cve_id",
+          "kev_listed",
+          "ransomware_use",
+          "cvss_score",
+          "cvss_severity",
+          "vendor",
+          "product",
+          "due_date",
+          "days_until_due",
+          "remediation_sla",
+          "cwes",
+          "nvd_url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "priority_score": {
+            "label": "Score",
+            "format": "number"
+          },
+          "remediation_priority": {
+            "label": "Priority",
+            "format": "text"
+          },
+          "cve_id": {
+            "label": "CVE ID",
+            "format": "text"
+          },
+          "kev_listed": {
+            "label": "KEV",
+            "format": "boolean"
+          },
+          "ransomware_use": {
+            "label": "Ransomware",
+            "format": "text"
+          },
+          "cvss_score": {
+            "label": "CVSS",
+            "format": "number"
+          },
+          "cvss_severity": {
+            "label": "Severity",
+            "format": "text"
+          },
+          "vendor": {
+            "label": "Vendor",
+            "format": "text"
+          },
+          "product": {
+            "label": "Product",
+            "format": "text"
+          },
+          "due_date": {
+            "label": "CISA Due Date",
+            "format": "text"
+          },
+          "days_until_due": {
+            "label": "Days Left",
+            "format": "number"
+          },
+          "remediation_sla": {
+            "label": "SLA",
+            "format": "text"
+          },
+          "cwes": {
+            "label": "CWEs",
+            "format": "array"
+          },
+          "nvd_url": {
+            "label": "NVD Advisory",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

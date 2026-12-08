@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "cisa-kev-nvd-radar-mcp",
+  "title": "CISA KEV & NVD CVE Security Intelligence Radar MCP",
+  "description": "Monitor actively exploited CISA Known Exploited Vulnerabilities (KEV) and NIST NVD CVE 2.0 intelligence with vendor/product/CVSS/ransomware filtering, deterministic 0-100 remediation priority scoring, KEV_SECURITY_BRIEF.md generation, and MCP Server support.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
