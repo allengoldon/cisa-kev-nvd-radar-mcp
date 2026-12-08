@@ -141,7 +141,6 @@
       "type": "string",
       "description": "Optional NIST NVD API key for higher request rate limits. Not required for normal usage.",
       "editor": "textfield",
-      "default": "",
       "isSecret": true
     },
     "maxBudgetCents": {
