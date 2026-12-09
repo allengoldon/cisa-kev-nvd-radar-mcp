@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cisa-kev-nvd-radar-mcp"
+version = "0.1.0"
+description = "Real-time CISA KEV & NIST NVD CVE 2.0 security intelligence CLI and JSON-RPC 2.0 MCP server with SSVC/CVSS prioritization and Apify PPE support."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "DevPulse Labs"}]
+keywords = ["mcp", "model-context-protocol", "cisa-kev", "nvd", "cve", "devsecops", "apify"]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<5.0.0"]
+
+[project.urls]
+Homepage = "https://apify.com/devpulse_labs/cisa-kev-nvd-radar-mcp"
+Repository = "https://github.com/allengoldon/cisa-kev-nvd-radar-mcp"
+
+[project.scripts]
+cisa-kev-nvd-radar-mcp = "src.main:main"
+cisa-kev-nvd-radar-mcp-server = "src.mcp_server:run_mcp_stdio"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
