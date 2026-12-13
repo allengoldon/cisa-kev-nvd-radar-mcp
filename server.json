@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.allengoldon/cisa-kev-nvd-radar-mcp",
+  "title": "CISA KEV & NIST NVD CVE Security Intelligence Radar MCP",
+  "description": "Real-time CISA KEV and NIST NVD CVE 2.0 triage, CVSS/SSVC scoring, and patch SLA MCP.",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/devpulse_labs/cisa-kev-nvd-radar-mcp",
+  "repository": {
+    "url": "https://github.com/allengoldon/cisa-kev-nvd-radar-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?actors=devpulse_labs/cisa-kev-nvd-radar-mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_TOKEN> from apify.com",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_token}",
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
