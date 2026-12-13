@@ -13,5 +13,14 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "CISA KEV & NVD CVE Vulnerability Triage MCP",
+  "seoDescription": "Zero-config CISA KEV and NIST NVD CVE 2.0 triage MCP. Scores ransomware exposure, CVSS/SSVC priority, and BOD patch SLAs across vendors without API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "DEVELOPER_TOOLS",
+    "AI",
+    "AUTOMATION"
+  ],
+  "readme": "../README.md"
 }

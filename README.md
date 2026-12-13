@@ -1,15 +1,55 @@
 # CISA KEV & NVD CVE Security Intelligence Radar MCP
 
-**Quick Try (Zero-Clone):** `uvx --from git+https://github.com/allengoldon/cisa-kev-nvd-radar-mcp cisa-kev-nvd-radar-mcp --kev-only --max-output-items 5` *(add `--mcp` for stdio MCP, or `pip install git+https://github.com/allengoldon/cisa-kev-nvd-radar-mcp`)*
-
 Production Apify Actor, standalone Python CLI, and **Model Context Protocol (MCP)** stdio server for real-time vulnerability triage across the **U.S. CISA Known Exploited Vulnerabilities (KEV)** catalog and the **NIST NVD CVE 2.0** public API.
+
+> **Run 24×7 Hosted or Upgrade Your DevSecOps Compliance Workflow:**
+> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/cisa-kev-nvd-radar-mcp`)](https://apify.com/devpulse_labs/cisa-kev-nvd-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/cisa-kev-nvd-radar-mcp) · [GitHub Source](https://github.com/allengoldon/cisa-kev-nvd-radar-mcp)
+> - **Need Audit-Ready White-Label HTML/PDF Reports + 40-Question SOC 2 / KYB Pack?** → [**DevSecOps & Vendor KYB Evidence Pack ($29 Solo / $59 Team)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack)
+> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **Enforce Automated CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Action)**](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)
 
 Designed as part of an integrated **DevSecOps Security Radar Matrix**:
 - **`cisa-kev-nvd-radar-mcp`** — Active in-the-wild exploitation, ransomware linkage, BOD deadlines, CVSS/SSVC scoring, and patch SLAs.
+- **`container-image-osv-dockerhub-radar-mcp`** — Docker Hub image freshness, multi-arch parity, digest drift, Dockerfile & OSV/KEV CVE auditing.
 - **`package-supply-chain-intel-mcp`** — npm & PyPI dependency health, download velocity, and OSV/CVE audit.
 - **`domain-tls-dns-security-mcp`** — Perimeter TLS/SSL certificates, DNS-over-HTTPS (SPF/DMARC/CAA), and HTTP security headers.
 
 Zero web scraping, zero third-party runtime dependencies for CLI/MCP (Python 3.9+ stdlib only), strict SSRF allowlisting, micro-USD Pay-Per-Event (PPE) billing with `math.isfinite()` protection, and automated `KEV_SECURITY_BRIEF.md` reporting.
+
+---
+
+## Live Sample Output (Real Engine JSON + `KEV_SECURITY_BRIEF.md`)
+
+Running `cisa-kev-nvd-radar-mcp` immediately surfaces actively exploited CVEs, ransomware campaign linkage, CISA BOD deadlines, and deterministic `0–100` priority SLAs:
+
+```json
+{
+  "cve_id": "CVE-2024-3400",
+  "sources": ["cisa_kev", "nvd_cve"],
+  "kev_listed": true,
+  "vendor": "Palo Alto Networks",
+  "product": "PAN-OS",
+  "cvss_score": 10.0,
+  "cvss_severity": "CRITICAL",
+  "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+  "ransomware_use": "Known",
+  "due_date": "2024-04-19",
+  "is_overdue": true,
+  "ssvc_exploitation": "active",
+  "ssvc_automatable": "yes",
+  "cwes": ["CWE-77"],
+  "priority_score": 100.0,
+  "remediation_priority": "P0_EMERGENCY",
+  "remediation_sla": "24h - Emergency Patch / Isolate Exposed Assets",
+  "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400"
+}
+```
+
+Sample `KEV_SECURITY_BRIEF.md` Remediation Matrix:
+
+| # | Score | Priority | CVE ID | KEV | Ransomware | CVSS | Vendor / Product | Due Date | SLA |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | --- | --- |
+| 1 | 100.0 | `P0_EMERGENCY` | [CVE-2024-3400](https://nvd.nist.gov/vuln/detail/CVE-2024-3400) | YES | Known | 10.0 (CRITICAL) | Palo Alto Networks / PAN-OS | 2024-04-19 | 24h - Emergency Patch / Isolate Exposed Assets |
 
 ---
 
@@ -144,12 +184,12 @@ python3 -B -m unittest discover -s tests -p "test_*.py" -v
 
 ---
 
-## Hosted Cloud MCP & Companion DevPulse Labs Tools
+## Upgrade to Audit-Ready Compliance Reports, CI/CD PR Gates & 24×7 Hosted MCP
 
-- **Run Hosted on Apify Store:** [Apify Actor (`devpulse_labs/cisa-kev-nvd-radar-mcp`)](https://apify.com/devpulse_labs/cisa-kev-nvd-radar-mcp) — Pay-Per-Event pricing with a free tier.
-- **One-Click Hosted MCP Endpoint:** [`https://mcp.apify.com/?actors=devpulse_labs/cisa-kev-nvd-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/cisa-kev-nvd-radar-mcp) *(connect Claude Desktop, Cursor, or Windsurf using your Apify API token via `@apify/actors-mcp-server`).*
-- **Build Your Own Hardened MCP Servers:** [**MCP Server & AI Agent Guardrail Production Starter Kit (`$29` Starter / `$49` Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript ESM `stdio` + Streamable HTTP templates with SSRF DNS-pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.
-- **Clip Web Tables & Technical Docs Offline:** [**Web Table & Docs Clipper Pro (`$19` Personal / `$49` Team)**](https://havsoul.gumroad.com/l/web-table-docs-clipper-pro) — 100% client-side Chrome extension (`connect-src 'none'`) exporting HTML tables (`colspan`/`rowspan`) & docs to GFM Markdown, deduplicated JSON, and Excel-safe UTF-8 CSV.
-- **Audit Websites for AI Search (GEO/SEO):** [**AI Search GEO/SEO Agency Delivery Kit (`$29` Solo / `$59` Agency)**](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit) + free browser [**DevPulse GEO Tools (`llms.txt`, 14 AI Bots `robots.txt` & JSON-LD)**](https://allengoldon.github.io/llms-txt-geo-tools/).
-- **Save 60%+ With the Flagship Bundle:** [**DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) **(`LIVE!`)** — flagship B2B engineering kits + Unified Audit Runner + All-18 Live Apify MCP Enterprise Bridge.
-- **Full Ecosystem Hub:** Explore all 24 MCP servers (18 live on Apify), 13 live Gumroad packs, 16 zero-upload browser suites, 2 live Chrome Web Store extensions, and 1 GitHub Action at [github.com/allengoldon](https://github.com/allengoldon).
+Need to turn raw CISA KEV + NVD vulnerability telemetry into client-ready evidence, SOC 2 artifacts, or automated pull-request merge gates?
+
+- **One-Click Audit-Grade White-Label HTML/PDF Reports + 40-Question SOC 2 / KYB Pack:** Grab the [**DevSecOps & Vendor KYB Evidence Pack ($29 Solo / $59 Team)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack) — bundles offline dependency/container/TLS scanners, printable White-Label HTML/PDF security dossiers, a 40-question SOC 2 / vendor KYB answer bank, and unified Apify MCP bridge scripts.
+- **Full 10-in-1 Engineering & Security Toolkit (Save 60%+):** Get the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) for complete source code across DevSecOps, AI GEO/SEO, OpsGuard n8n/Make packs, MCP Production Starter Kit, and the unified B2B Audit Runner.
+- **Automated GitHub CI/CD PR Blocking Gate:** Add [**DevPulse AI-Ready PR Gate**](https://github.com/allengoldon/devpulse-ai-ready-pr-gate) (`uses: allengoldon/devpulse-ai-ready-pr-gate@v1`) to enforce security headers, OpenAPI breaking-change diffs, and secret/SSRF policies on every pull request.
+- **24×7 Hosted Cloud MCP Monitoring (Pay-Per-Event):** Run zero-maintenance scheduled KEV/NVD scans on [Apify Store (`devpulse_labs/cisa-kev-nvd-radar-mcp`)](https://apify.com/devpulse_labs/cisa-kev-nvd-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/cisa-kev-nvd-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/cisa-kev-nvd-radar-mcp).
+- **Build Your Own Hardened MCP Servers:** [**MCP Production Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript MCP server templates with DNS-pinned SSRF defense and PPE budget circuit breakers.
