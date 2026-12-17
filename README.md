@@ -1,5 +1,7 @@
 # CISA KEV & NVD CVE Security Intelligence Radar MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-allengoldon-cisa-kev-nvd-radar-mcp-e7c58a84/badge.svg)](https://www.tensorblock.co/mcp/servers/github-allengoldon-cisa-kev-nvd-radar-mcp-e7c58a84)
+
 Production Apify Actor, standalone Python CLI, and **Model Context Protocol (MCP)** stdio server for real-time vulnerability triage across the **U.S. CISA Known Exploited Vulnerabilities (KEV)** catalog and the **NIST NVD CVE 2.0** public API.
 
 > **Run 24×7 Hosted or Upgrade Your DevSecOps Compliance Workflow:**
