@@ -7,6 +7,7 @@ Production Apify Actor, standalone Python CLI, and **Model Context Protocol (MCP
 > - **Need Audit-Ready White-Label HTML/PDF Reports + 40-Question SOC 2 / KYB Pack?** → [**DevSecOps & Vendor KYB Evidence Pack ($29 Solo / $59 Team)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack) · [**Live Interactive White-Label Report Preview**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) *(press `Cmd/Ctrl+P` in browser to test white-label PDF export)*
 > - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
 > - **Enforce Automated CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) · [Action Repo](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)
+> - **Read the 2026 Implementation Playbook:** → [**CISA KEV 4-Tier SLA, CycloneDX SBOM & SOC 2 Compliance Playbook**](https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html)
 
 Designed as part of an integrated **DevSecOps Security Radar Matrix**:
 - **`cisa-kev-nvd-radar-mcp`** — Active in-the-wild exploitation, ransomware linkage, BOD deadlines, CVSS/SSVC scoring, and patch SLAs.
